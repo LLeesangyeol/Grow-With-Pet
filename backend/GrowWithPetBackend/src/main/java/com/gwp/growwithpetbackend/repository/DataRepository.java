@@ -1,0 +1,4 @@
+package com.gwp.growwithpetbackend.repository;
+
+public class DataRepository {
+}
