@@ -25,8 +25,8 @@ public class PetEntity {
     @Column(name = "pet_name", nullable = false, length = 30)
     private String petName;
 
-    @Enumerated(EnumType.STRING)
     @Column(name = "pet_type", nullable = false)
+    @Convert(converter = PetTypeConverter.class)
     private PetType petType;
 
     @Builder.Default
