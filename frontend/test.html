@@ -1,0 +1,500 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>API 테스트 페이지</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        h1 {
+            color: white;
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
+            gap: 20px;
+        }
+
+        .card {
+            background: white;
+            border-radius: 10px;
+            padding: 20px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+            border: 1px solid #e0e0e0;
+        }
+
+        .card h2 {
+            color: #667eea;
+            margin-bottom: 15px;
+            font-size: 18px;
+            border-bottom: 2px solid #667eea;
+            padding-bottom: 10px;
+        }
+
+        .form-group {
+            margin-bottom: 12px;
+        }
+
+        label {
+            display: block;
+            font-weight: 600;
+            margin-bottom: 5px;
+            color: #333;
+            font-size: 14px;
+        }
+
+        input {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            font-size: 14px;
+            transition: border-color 0.3s;
+        }
+
+        input:focus {
+            outline: none;
+            border-color: #667eea;
+            box-shadow: 0 0 5px rgba(102, 126, 234, 0.3);
+        }
+
+        .button-group {
+            display: flex;
+            gap: 10px;
+            margin-top: 15px;
+        }
+
+        button {
+            flex: 1;
+            padding: 10px;
+            border: none;
+            border-radius: 5px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-size: 14px;
+        }
+
+        .btn-primary {
+            background: #667eea;
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background: #5568d3;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(102, 126, 234, 0.4);
+        }
+
+        .btn-success {
+            background: #48bb78;
+            color: white;
+        }
+
+        .btn-success:hover {
+            background: #38a169;
+            transform: translateY(-2px);
+        }
+
+        .btn-danger {
+            background: #f56565;
+            color: white;
+        }
+
+        .btn-danger:hover {
+            background: #e53e3e;
+            transform: translateY(-2px);
+        }
+
+        .btn-warning {
+            background: #ed8936;
+            color: white;
+        }
+
+        .btn-warning:hover {
+            background: #dd6b20;
+            transform: translateY(-2px);
+        }
+
+        .result {
+            margin-top: 15px;
+            padding: 12px;
+            background: #f5f5f5;
+            border-radius: 5px;
+            border-left: 4px solid #667eea;
+            max-height: 200px;
+            overflow-y: auto;
+            font-family: 'Courier New', monospace;
+            font-size: 12px;
+            white-space: pre-wrap;
+            word-break: break-all;
+            display: none;
+        }
+
+        .result.show {
+            display: block;
+        }
+
+        .result.success {
+            background: #e6ffed;
+            border-left-color: #48bb78;
+            color: #22543d;
+        }
+
+        .result.error {
+            background: #ffe6e6;
+            border-left-color: #f56565;
+            color: #742a2a;
+        }
+
+        .info {
+            background: #edf2f7;
+            padding: 10px;
+            border-radius: 5px;
+            font-size: 12px;
+            color: #2c5282;
+            margin-bottom: 15px;
+        }
+
+        .status-badge {
+            display: inline-block;
+            padding: 4px 8px;
+            border-radius: 3px;
+            font-size: 12px;
+            font-weight: 600;
+            margin-top: 10px;
+        }
+
+        .status-badge.ok {
+            background: #c6f6d5;
+            color: #22543d;
+        }
+
+        .status-badge.error {
+            background: #fed7d7;
+            color: #742a2a;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🧪 Grow With Pet API 테스트</h1>
+
+        <div class="grid">
+            <!-- 회원가입 -->
+            <div class="card">
+                <h2>📝 회원가입</h2>
+                <div class="info">POST /api/auth/users</div>
+                <div class="form-group">
+                    <label>아이디</label>
+                    <input type="text" id="signupUserId" placeholder="test123">
+                </div>
+                <div class="form-group">
+                    <label>이메일</label>
+                    <input type="email" id="signupEmail" placeholder="test@example.com">
+                </div>
+                <div class="form-group">
+                    <label>비밀번호</label>
+                    <input type="password" id="signupPassword" placeholder="password123">
+                </div>
+                <div class="form-group">
+                    <label>닉네임</label>
+                    <input type="text" id="signupNickname" placeholder="testnick">
+                </div>
+                <div class="button-group">
+                    <button class="btn-primary" onclick="signup()">회원가입</button>
+                </div>
+                <div class="result" id="signupResult"></div>
+            </div>
+
+            <!-- 로그인 -->
+            <div class="card">
+                <h2>🔐 로그인</h2>
+                <div class="info">POST /api/auth/login</div>
+                <div class="form-group">
+                    <label>아이디</label>
+                    <input type="text" id="loginUserId" placeholder="test123">
+                </div>
+                <div class="form-group">
+                    <label>비밀번호</label>
+                    <input type="password" id="loginPassword" placeholder="password123">
+                </div>
+                <div class="button-group">
+                    <button class="btn-success" onclick="login()">로그인</button>
+                </div>
+                <div class="result" id="loginResult"></div>
+            </div>
+
+            <!-- 로그아웃 -->
+            <div class="card">
+                <h2>🚪 로그아웃</h2>
+                <div class="info">POST /api/auth/logout</div>
+                <div class="form-group">
+                    <label>아이디</label>
+                    <input type="text" id="logoutUserId" placeholder="test123">
+                </div>
+                <div class="button-group">
+                    <button class="btn-warning" onclick="logout()">로그아웃</button>
+                </div>
+                <div class="result" id="logoutResult"></div>
+            </div>
+
+            <!-- 사용자 정보 조회 -->
+            <div class="card">
+                <h2>👤 사용자 정보 조회</h2>
+                <div class="info">GET /api/info/users/{user_id}</div>
+                <div class="form-group">
+                    <label>조회할 아이디</label>
+                    <input type="text" id="userInfoId" placeholder="test123">
+                </div>
+                <div class="button-group">
+                    <button class="btn-primary" onclick="getUserInfo()">조회</button>
+                </div>
+                <div class="result" id="userInfoResult"></div>
+            </div>
+
+            <!-- 사용자 정보 수정 -->
+            <div class="card">
+                <h2>✏️ 사용자 정보 수정</h2>
+                <div class="info">PUT /api/info/users/{user_id}</div>
+                <div class="form-group">
+                    <label>아이디</label>
+                    <input type="text" id="updateUserId" placeholder="test123">
+                </div>
+                <div class="form-group">
+                    <label>새 이메일 (선택)</label>
+                    <input type="email" id="updateEmail" placeholder="newemail@example.com">
+                </div>
+                <div class="form-group">
+                    <label>새 닉네임 (선택)</label>
+                    <input type="text" id="updateNickname" placeholder="newnick">
+                </div>
+                <div class="info" style="font-size: 11px; margin-top: 10px;">
+                    💡 이메일과 닉네임 중 변경할 항목만 입력하세요. 입력하지 않은 항목은 변경되지 않습니다.
+                </div>
+                <div class="button-group">
+                    <button class="btn-primary" onclick="updateUser()">수정</button>
+                </div>
+                <div class="result" id="updateResult"></div>
+            </div>
+
+            <!-- 비밀번호 변경 -->
+            <div class="card">
+                <h2>🔑 비밀번호 변경</h2>
+                <div class="info">PATCH /api/info/users/{user_id}/password</div>
+                <div class="form-group">
+                    <label>아이디</label>
+                    <input type="text" id="changePasswordUserId" placeholder="test123">
+                </div>
+                <div class="form-group">
+                    <label>기존 비밀번호</label>
+                    <input type="password" id="oldPassword" placeholder="old_password">
+                </div>
+                <div class="form-group">
+                    <label>새 비밀번호</label>
+                    <input type="password" id="newPassword" placeholder="new_password">
+                </div>
+                <div class="button-group">
+                    <button class="btn-primary" onclick="changePassword()">변경</button>
+                </div>
+                <div class="result" id="changePasswordResult"></div>
+            </div>
+
+            <!-- 회원 탈퇴 -->
+            <div class="card">
+                <h2>🗑️ 회원 탈퇴</h2>
+                <div class="info">DELETE /api/info/users/{user_id}</div>
+                <div class="form-group">
+                    <label>탈퇴할 아이디</label>
+                    <input type="text" id="deleteUserId" placeholder="test123">
+                </div>
+                <div class="button-group">
+                    <button class="btn-danger" onclick="deleteUser()">탈퇴</button>
+                </div>
+                <div class="result" id="deleteResult"></div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const API_BASE_URL = 'http://localhost:8080';
+
+        function showResult(elementId, data, isSuccess = true) {
+            const element = document.getElementById(elementId);
+            element.textContent = JSON.stringify(data, null, 2);
+            element.classList.add('show', isSuccess ? 'success' : 'error');
+        }
+
+        function hideResult(elementId) {
+            const element = document.getElementById(elementId);
+            element.classList.remove('show');
+        }
+
+        async function signup() {
+            hideResult('signupResult');
+            const data = {
+                userId: document.getElementById('signupUserId').value,
+                email: document.getElementById('signupEmail').value,
+                userPassword: document.getElementById('signupPassword').value,
+                nickname: document.getElementById('signupNickname').value
+            };
+
+            try {
+                const response = await fetch(`${API_BASE_URL}/api/auth/users`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(data)
+                });
+                const result = await response.json();
+                showResult('signupResult', result, response.ok);
+            } catch (error) {
+                showResult('signupResult', { error: error.message }, false);
+            }
+        }
+
+        async function login() {
+            hideResult('loginResult');
+            const data = {
+                userId: document.getElementById('loginUserId').value,
+                userPassword: document.getElementById('loginPassword').value
+            };
+
+            try {
+                const response = await fetch(`${API_BASE_URL}/api/auth/login`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(data)
+                });
+                const result = await response.json();
+                showResult('loginResult', result, response.ok);
+            } catch (error) {
+                showResult('loginResult', { error: error.message }, false);
+            }
+        }
+
+        async function logout() {
+            hideResult('logoutResult');
+            const data = {
+                userId: document.getElementById('logoutUserId').value
+            };
+
+            try {
+                const response = await fetch(`${API_BASE_URL}/api/auth/logout`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(data)
+                });
+                const result = await response.json();
+                showResult('logoutResult', result, response.ok);
+            } catch (error) {
+                showResult('logoutResult', { error: error.message }, false);
+            }
+        }
+
+        async function getUserInfo() {
+            hideResult('userInfoResult');
+            const userId = document.getElementById('userInfoId').value;
+
+            try {
+                const response = await fetch(`${API_BASE_URL}/api/info/users/${userId}`);
+                const result = await response.json();
+                showResult('userInfoResult', result, response.ok);
+            } catch (error) {
+                showResult('userInfoResult', { error: error.message }, false);
+            }
+        }
+
+        async function updateUser() {
+            hideResult('updateResult');
+            const userId = document.getElementById('updateUserId').value;
+            const email = document.getElementById('updateEmail').value;
+            const nickname = document.getElementById('updateNickname').value;
+
+            // 이메일과 닉네임이 모두 비어있으면 경고
+            if (!email && !nickname) {
+                showResult('updateResult', { error: '이메일 또는 닉네임 중 최소 하나를 입력해주세요.' }, false);
+                return;
+            }
+
+            // 입력된 필드만 data에 포함시킴
+            const data = {};
+            if (email) {
+                data.email = email;
+            }
+            if (nickname) {
+                data.nickname = nickname;
+            }
+
+            try {
+                const response = await fetch(`${API_BASE_URL}/api/info/users/${userId}`, {
+                    method: 'PUT',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(data)
+                });
+                const result = await response.json();
+                showResult('updateResult', result, response.ok);
+            } catch (error) {
+                showResult('updateResult', { error: error.message }, false);
+            }
+        }
+
+        async function changePassword() {
+            hideResult('changePasswordResult');
+            const userId = document.getElementById('changePasswordUserId').value;
+            const data = {
+                oldPassword: document.getElementById('oldPassword').value,
+                newPassword: document.getElementById('newPassword').value
+            };
+
+            try {
+                const response = await fetch(`${API_BASE_URL}/api/info/users/${userId}/password`, {
+                    method: 'PATCH',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(data)
+                });
+                const result = await response.json();
+                showResult('changePasswordResult', result, response.ok);
+            } catch (error) {
+                showResult('changePasswordResult', { error: error.message }, false);
+            }
+        }
+
+        async function deleteUser() {
+            hideResult('deleteResult');
+            if (!confirm('정말 탈퇴하시겠습니까?')) return;
+
+            const userId = document.getElementById('deleteUserId').value;
+
+            try {
+                const response = await fetch(`${API_BASE_URL}/api/info/users/${userId}`, {
+                    method: 'DELETE'
+                });
+                const result = await response.json();
+                showResult('deleteResult', result, response.ok);
+            } catch (error) {
+                showResult('deleteResult', { error: error.message }, false);
+            }
+        }
+    </script>
+</body>
+</html>
