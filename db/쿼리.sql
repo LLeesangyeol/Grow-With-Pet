@@ -1,0 +1,91 @@
+CREATE TABLE Users (
+	user_id VARCHAR(20) PRIMARY KEY,
+	email VARCHAR(30) NOT NULL UNIQUE,
+	user_password VARCHAR(30) NOT NULL,
+	nickname VARCHAR(20) NOT NULL UNIQUE,
+	created_at DATETIME DEFAULT CURRENT_TIMESTAMP
+);
+
+CREATE TABLE Pet (
+	pet_id INT AUTO_INCREMENT PRIMARY KEY,
+	pet_type CHAR(20),
+	pet_name VARCHAR(20),
+	pet_LEVEL INT,
+	pet_EXP INT,
+	created_at DATETIME DEFAULT CURRENT_TIMESTAMP
+);
+
+CREATE TABLE Interaction (
+	interaction_id INT AUTO_INCREMENT PRIMARY key,
+	interaction_type CHAR(20),
+	created_at DATETIME DEFAULT CURRENT_TIMESTAMP
+);
+
+CREATE TABLE Activity_Data (
+	activity_id INT AUTO_INCREMENT PRIMARY KEY,
+	activity_type VARCHAR(20),
+	start_time DATETIME DEFAULT CURRENT_TIMESTAMP,
+	end_time DATETIME DEFAULT CURRENT_TIMESTAMP,
+	created_at DATETIME DEFAULT CURRENT_TIMESTAMP
+);
+
+CREATE TABLE Stat_Type(
+	stat_type_id INT AUTO_INCREMENT PRIMARY KEY,
+	stat_name VARCHAR(50) NOT NULL unique	
+);
+
+CREATE TABLE Pet_Stat(
+	pet_id INT,
+	stat_type_id INT,
+	stat_value INT DEFAULT 0,
+	last_updated DATETIME DEFAULT CURRENT_TIMESTAMP,
+	
+	PRIMARY KEY (pet_id, stat_type_id),
+	
+	FOREIGN KEY (pet_id) REFERENCES Pet(pet_id),
+	FOREIGN KEY (stat_type_id) REFERENCES StatType(stat_type_id)
+);
+
+ALTER TABLE Activity_Data DROP COLUMN duration;
+ALTER TABLE Activity_Data MODIFY duration TIME DEFAULT CURRENT_TIMESTAMP;
+ALTER TABLE Users CHANGE PASSWORD user_password VARCHAR(255) NOT NULL;
+ALTER TABLE Pet CHANGE EXP pet_exp INT DEFAULT 0;
+ALTER TABLE Users MODIFY created_at DATETIME DEFAULT CURRENT_TIMESTAMP;
+ALTER TABLE Pet MODIFY created_at DATETIME DEFAULT CURRENT_TIMESTAMP;
+ALTER TABLE Interaction MODIFY created_at DATETIME DEFAULT CURRENT_TIMESTAMP;
+ALTER TABLE Activity_Data MODIFY created_at DATETIME DEFAULT CURRENT_TIMESTAMP;
+ALTER TABLE Activity_Data MODIFY start_time DATETIME DEFAULT CURRENT_TIMESTAMP;
+ALTER TABLE Activity_Data MODIFY end_time DATETIME DEFAULT CURRENT_TIMESTAMP;
+
+SHOW create table Users;
+SHOW create table Pet;
+SHOW create table Interaction;
+SHOW create table Activity_Data;
+
+ALTER TABLE PetStat 
+ADD pet_id INT,
+ADD CONSTRAInt fk_petstat_pet FOREIGN KEY (pet_id) 
+REFERENCES Pet(pet_id);
+
+ALTER TABLE Pet 
+ADD user_id VARCHAR(20),
+ADD CONSTRAINT fk_pet_user 
+FOREIGN KEY (user_id) REFERENCES Users(user_id);
+
+ALTER TABLE Activity_Data 
+ADD pet_id INT,
+ADD CONSTRAINT fk_activity_pet 
+FOREIGN KEY (pet_id) REFERENCES Pet(pet_id);
+
+ALTER TABLE Interaction 
+ADD pet_id INT,
+ADD CONSTRAINT fk_interaction_pet 
+FOREIGN KEY (pet_id) REFERENCES Pet(pet_id);
+
+ALTER TABLE Pet CHANGE LEVEL pet_level INT DEFAULT 0;
+
+ALTER TABLE PetStat DROP FOREIGN KEY fk_pststat_pet;
+
+DROP TABLE PetStat;
+
+SHOW CREATE TABLE PetStat;
