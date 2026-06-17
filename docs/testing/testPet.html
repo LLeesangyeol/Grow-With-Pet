@@ -1,0 +1,382 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>펫 관리 테스트</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        h1 {
+            color: white;
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
+            gap: 20px;
+        }
+
+        .card {
+            background: white;
+            border-radius: 10px;
+            padding: 20px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+            border: 1px solid #e0e0e0;
+        }
+
+        .card h2 {
+            color: #f5576c;
+            margin-bottom: 15px;
+            font-size: 18px;
+            border-bottom: 2px solid #f5576c;
+            padding-bottom: 10px;
+        }
+
+        .form-group {
+            margin-bottom: 12px;
+        }
+
+        label {
+            display: block;
+            font-weight: 600;
+            margin-bottom: 5px;
+            color: #333;
+            font-size: 14px;
+        }
+
+        input, select {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            font-size: 14px;
+            transition: border-color 0.3s;
+        }
+
+        input:focus, select:focus {
+            outline: none;
+            border-color: #f5576c;
+            box-shadow: 0 0 5px rgba(245, 87, 108, 0.3);
+        }
+
+        .button-group {
+            display: flex;
+            gap: 10px;
+            margin-top: 15px;
+        }
+
+        button {
+            flex: 1;
+            padding: 10px;
+            border: none;
+            border-radius: 5px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-size: 14px;
+        }
+
+        .btn-primary {
+            background: #f5576c;
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background: #e3455c;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(245, 87, 108, 0.4);
+        }
+
+        .btn-success {
+            background: #48bb78;
+            color: white;
+        }
+
+        .btn-success:hover {
+            background: #38a169;
+            transform: translateY(-2px);
+        }
+
+        .btn-info {
+            background: #4299e1;
+            color: white;
+        }
+
+        .btn-info:hover {
+            background: #3182ce;
+            transform: translateY(-2px);
+        }
+
+        .result {
+            margin-top: 15px;
+            padding: 12px;
+            background: #f5f5f5;
+            border-radius: 5px;
+            border-left: 4px solid #f5576c;
+            max-height: 250px;
+            overflow-y: auto;
+            font-family: 'Courier New', monospace;
+            font-size: 12px;
+            white-space: pre-wrap;
+            word-break: break-all;
+            display: none;
+        }
+
+        .result.show {
+            display: block;
+        }
+
+        .result.success {
+            background: #e6ffed;
+            border-left-color: #48bb78;
+            color: #22543d;
+        }
+
+        .result.error {
+            background: #ffe6e6;
+            border-left-color: #f56565;
+            color: #742a2a;
+        }
+
+        .info {
+            background: #fef5e7;
+            padding: 10px;
+            border-radius: 5px;
+            font-size: 12px;
+            color: #704214;
+            margin-bottom: 15px;
+            border-left: 3px solid #f39c12;
+        }
+
+        .note {
+            background: #edf2f7;
+            padding: 8px;
+            border-radius: 5px;
+            font-size: 11px;
+            color: #2c5282;
+            margin-top: 10px;
+            border-left: 3px solid #4299e1;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🐾 Grow With Pet - 펫 관리 테스트</h1>
+
+        <div class="grid">
+            <!-- 펫 생성 -->
+            <div class="card">
+                <h2>🎉 펫 생성</h2>
+                <div class="info">POST /api/pets</div>
+                <div class="form-group">
+                    <label>사용자 ID</label>
+                    <input type="text" id="createPetUserId" placeholder="test123">
+                </div>
+                <div class="form-group">
+                    <label>펫 이름</label>
+                    <input type="text" id="createPetName" placeholder="뽀삐">
+                </div>
+                <div class="form-group">
+                    <label>펫 종류</label>
+                    <select id="createPetType">
+                        <option value="">선택하세요</option>
+                        <option value="강아지">강아지</option>
+                        <option value="고양이">고양이</option>
+                        <option value="앵무새">앵무새</option>
+                    </select>
+                </div>
+                <div class="button-group">
+                    <button class="btn-primary" onclick="createPet()">펫 생성</button>
+                </div>
+                <div class="result" id="createPetResult"></div>
+            </div>
+
+            <!-- 펫 정보 전체 조회 -->
+            <div class="card">
+                <h2>📋 펫 정보 전체 조회</h2>
+                <div class="info">GET /api/pets/{user_id}</div>
+                <div class="form-group">
+                    <label>사용자 ID</label>
+                    <input type="text" id="getPetsUserId" placeholder="test123">
+                </div>
+                <div class="note">💡 해당 사용자의 모든 펫 정보를 조회합니다.</div>
+                <div class="button-group">
+                    <button class="btn-info" onclick="getPets()">조회</button>
+                </div>
+                <div class="result" id="getPetsResult"></div>
+            </div>
+
+            <!-- 펫 정보 수정 -->
+            <div class="card">
+                <h2>✏️ 펫 정보 수정</h2>
+                <div class="info">PUT /api/pets/{pet_id}</div>
+                <div class="form-group">
+                    <label>펫 ID</label>
+                    <input type="number" id="updatePetId" placeholder="1">
+                </div>
+                <div class="form-group">
+                    <label>새 펫 이름 (선택)</label>
+                    <input type="text" id="updatePetName" placeholder="새로운 이름">
+                </div>
+                <div class="form-group">
+                    <label>새 펫 종류 (선택)</label>
+                    <select id="updatePetType">
+                        <option value="">선택하지 않음</option>
+                        <option value="강아지">강아지</option>
+                        <option value="고양이">고양이</option>
+                        <option value="앵무새">앵무새</option>
+                    </select>
+                </div>
+                <div class="note">💡 변경할 항목만 입력하세요.</div>
+                <div class="button-group">
+                    <button class="btn-primary" onclick="updatePet()">수정</button>
+                </div>
+                <div class="result" id="updatePetResult"></div>
+            </div>
+
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const API_BASE_URL = 'http://localhost:8080';
+
+        function showResult(elementId, data, isSuccess = true) {
+            const element = document.getElementById(elementId);
+            element.textContent = JSON.stringify(data, null, 2);
+            element.classList.add('show', isSuccess ? 'success' : 'error');
+        }
+
+        function hideResult(elementId) {
+            const element = document.getElementById(elementId);
+            element.classList.remove('show');
+        }
+
+        async function createPet() {
+            hideResult('createPetResult');
+            const userId = document.getElementById('createPetUserId').value;
+            const petName = document.getElementById('createPetName').value;
+            const petType = document.getElementById('createPetType').value;
+
+            if (!userId || !petName || !petType) {
+                showResult('createPetResult', { error: '모든 필드를 입력해주세요.' }, false);
+                return;
+            }
+
+            const data = {
+                petName: petName,
+                petType: petType
+            };
+
+            try {
+                const response = await fetch(`${API_BASE_URL}/api/pets?user_id=${userId}`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(data)
+                });
+                const result = await response.json();
+                showResult('createPetResult', result, response.ok);
+            } catch (error) {
+                showResult('createPetResult', { error: error.message }, false);
+            }
+        }
+
+        async function getPets() {
+            hideResult('getPetsResult');
+            const userId = document.getElementById('getPetsUserId').value;
+
+            if (!userId) {
+                showResult('getPetsResult', { error: '사용자 ID를 입력해주세요.' }, false);
+                return;
+            }
+
+            try {
+                const response = await fetch(`${API_BASE_URL}/api/pets/${userId}`);
+                const result = await response.json();
+                // petId 제외하고 표시
+                if (result.pets) {
+                    const petsWithoutId = result.pets.map(pet => {
+                        const { petId, ...rest } = pet;
+                        return rest;
+                    });
+                    showResult('getPetsResult', { pets: petsWithoutId }, response.ok);
+                } else {
+                    showResult('getPetsResult', result, response.ok);
+                }
+            } catch (error) {
+                showResult('getPetsResult', { error: error.message }, false);
+            }
+        }
+
+        async function updatePet() {
+            hideResult('updatePetResult');
+            const petId = document.getElementById('updatePetId').value;
+            const petName = document.getElementById('updatePetName').value;
+            const petType = document.getElementById('updatePetType').value;
+
+            if (!petId) {
+                showResult('updatePetResult', { error: '펫 ID를 입력해주세요.' }, false);
+                return;
+            }
+
+            if (!petName && !petType) {
+                showResult('updatePetResult', { error: '변경할 정보를 최소 하나 이상 입력해주세요.' }, false);
+                return;
+            }
+
+            const data = {};
+            if (petName) data.petName = petName;
+            if (petType) data.petType = petType;
+
+            try {
+                const response = await fetch(`${API_BASE_URL}/api/pets/${petId}`, {
+                    method: 'PUT',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(data)
+                });
+                const result = await response.json();
+                showResult('updatePetResult', result, response.ok);
+            } catch (error) {
+                showResult('updatePetResult', { error: error.message }, false);
+            }
+        }
+
+        async function getPetStats() {
+            hideResult('getPetStatsResult');
+            const petId = document.getElementById('getPetStatsId').value;
+
+            if (!petId) {
+                showResult('getPetStatsResult', { error: '펫 ID를 입력해주세요.' }, false);
+                return;
+            }
+
+            try {
+                const response = await fetch(`${API_BASE_URL}/api/pets/${petId}/stats`);
+                const result = await response.json();
+                showResult('getPetStatsResult', result, response.ok);
+            } catch (error) {
+                showResult('getPetStatsResult', { error: error.message }, false);
+            }
+        }
+    </script>
+</body>
+</html>
